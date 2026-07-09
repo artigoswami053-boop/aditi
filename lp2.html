@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ADITI — Strategy &amp; Defence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF8F1;
+    --paper-2:#F3ECDD;
+    --paper-3:#EDE4D2;
+    --ink:#17140E;
+    --ink-soft:#3C362B;
+    --muted:#867B67;
+    --gold:#B0862B;
+    --gold-deep:#8E6C22;
+    --signal:#C43F27;
+    --line:rgba(23,20,14,0.13);
+    --line-2:rgba(23,20,14,0.22);
+    --dark:#14120D;
+    --dark-2:#1D1A13;
+    --dline:rgba(255,255,255,0.12);
+    --dmuted:#A79E8C;
+    --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+    --body:'Inter','Helvetica Neue',Arial,sans-serif;
+    --mono:'Inter','Helvetica Neue',Arial,sans-serif;
+    --maxw:1240px;
+    --gut:40px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;letter-spacing:-0.01em;}
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+  .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;}
+  .meta{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;padding:13px 22px;border:1px solid transparent;cursor:pointer;background:none;transition:transform .25s,background .25s,color .25s,border-color .25s;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn--signal{background:var(--signal);color:#fff;}
+  .btn--signal:hover{background:#ad3620;}
+  .btn--ink{background:var(--ink);color:var(--paper);}
+  .btn--ink:hover{background:#000;}
+  .btn--outline{border-color:var(--line-2);color:var(--ink);}
+  .btn--outline:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .btn--ghost-light{border-color:rgba(255,255,255,.3);color:#fff;}
+  .btn--ghost-light:hover{background:rgba(255,255,255,.1);border-color:#fff;}
+  .arrow{transition:transform .25s;}
+  .btn:hover .arrow{transform:translateX(3px);}
+  .link{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:inline-flex;gap:7px;align-items:center;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .2s,border-color .2s;}
+  .link:hover{color:var(--signal);border-color:var(--signal);}
+  .link .arrow{}
+  .link:hover .arrow{transform:translateX(3px);}
+
+  /* ---------------- HEADER / MASTHEAD ---------------- */
+  .topbar{border-bottom:1px solid var(--line);background:var(--paper);}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:40px;}
+  .topbar .tb-date{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .topbar .tb-right{display:flex;align-items:center;gap:20px;}
+  .topbar .tb-social{display:flex;gap:14px;}
+  .topbar .tb-social a{color:var(--muted);display:flex;transition:color .2s;}
+  .topbar .tb-social a:hover{color:var(--signal);}
+  .topbar .tb-social svg{width:15px;height:15px;}
+  .topbar .tb-links{display:flex;gap:18px;}
+  .topbar .tb-links a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color .2s;}
+  .topbar .tb-links a:hover{color:var(--ink);}
+
+  .masthead{padding:34px 0 22px;text-align:center;border-bottom:1px solid var(--line);background:var(--paper);}
+  .masthead .mh-flank{display:flex;align-items:center;justify-content:center;gap:20px;}
+  .masthead .mh-rule{height:1px;width:70px;background:var(--line-2);}
+  .masthead .logo{font-family:var(--display);font-weight:700;font-size:clamp(42px,7vw,74px);letter-spacing:.14em;color:var(--ink);line-height:1;padding-left:.14em;}
+  .masthead .tagline{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:14px;padding-left:.3em;}
+
+  .mainnav{position:relative;background:var(--paper);border-bottom:1px solid var(--line);}
+  .mainnav .wrap{display:flex;align-items:center;justify-content:center;gap:30px;height:56px;}
+  .mainnav a{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);position:relative;transition:color .2s;white-space:nowrap;}
+  .mainnav a:hover{color:var(--signal);}
+  .mainnav a.dom::before{content:"";position:absolute;left:0;bottom:-19px;width:0;height:2px;background:var(--gold);transition:width .25s;}
+  .mainnav a.dom:hover::before{width:100%;}
+  .mainnav .nav-sub{display:none;}
+  .nav-tools{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:14px;}
+  .icon-btn{background:none;border:none;color:var(--ink);cursor:pointer;display:flex;padding:4px;transition:color .2s;}
+  .icon-btn:hover{color:var(--signal);}
+  .icon-btn svg{width:18px;height:18px;}
+  .burger{display:none;}
+
+  /* sticky condensed */
+  .sticky-bar{position:fixed;top:0;left:0;right:0;z-index:80;background:var(--paper);border-bottom:1px solid var(--line);transform:translateY(-102%);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+  .sticky-bar.show{transform:none;}
+  .sticky-bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:20px;}
+  .sticky-bar .sb-logo{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.14em;color:var(--ink);padding-left:.14em;}
+  .sticky-bar .sb-nav{display:flex;gap:24px;}
+  .sticky-bar .sb-nav a{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);transition:color .2s;}
+  .sticky-bar .sb-nav a:hover{color:var(--signal);}
+  .sticky-bar .sb-right{display:flex;align-items:center;gap:12px;}
+
+  /* ---------------- FEATURED MODULE ---------------- */
+  .featured{padding:44px 0 20px;}
+  .feat-grid{display:grid;grid-template-columns:1.62fr 1fr;gap:var(--gut);}
+  .feat-lead{display:flex;flex-direction:column;}
+  .feat-media{position:relative;height:452px;overflow:hidden;background:var(--dark);isolation:isolate;}
+  #terrain{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;}
+  .feat-media .media-fallback{position:absolute;inset:0;z-index:0;background:radial-gradient(120% 90% at 50% 120%,rgba(176,134,43,.22),transparent 60%),linear-gradient(160deg,#1b1810,#0f0d09);}
+  .feat-media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(15,13,9,.15) 0%,rgba(15,13,9,.05) 40%,rgba(15,13,9,.9) 100%);pointer-events:none;}
+  .feat-media .fm-cat{position:absolute;top:20px;left:20px;z-index:3;background:var(--signal);color:#fff;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px;}
+  .feat-lead .fl-body{padding:22px 4px 0;}
+  .feat-lead h1{font-size:clamp(28px,3.6vw,46px);font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.06;}
+  .feat-lead .fl-ex{margin-top:14px;color:var(--ink-soft);font-size:18px;max-width:56ch;line-height:1.55;}
+  .feat-lead .fl-meta{margin-top:16px;display:flex;align-items:center;gap:14px;}
+  .feat-lead .fl-meta .byline{font-family:var(--body);font-style:italic;color:var(--muted);font-size:15px;}
+
+  .feat-side{display:flex;flex-direction:column;}
+  .feat-side .fs-head{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:6px;}
+  .fs-item{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);}
+  .fs-item:last-child{border-bottom:none;}
+  .fs-thumb{width:96px;height:82px;flex:none;position:relative;overflow:hidden;background:var(--dark);border:1px solid var(--line);}
+  .fs-item .fs-body .cat{display:block;margin-bottom:7px;}
+  .fs-item h3{font-size:19px;font-weight:600;line-height:1.16;color:var(--ink);}
+  .fs-item h3:hover{color:var(--signal);}
+  .fs-item .fs-meta{margin-top:8px;}
+
+  /* brand statement band */
+  .brandband{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:26px;}
+  .brandband .wrap{padding:40px 28px;text-align:center;}
+  .brandband p{font-family:var(--display);font-size:clamp(20px,2.6vw,30px);font-weight:400;font-style:italic;color:var(--ink);max-width:34ch;margin:0 auto;line-height:1.3;}
+  .brandband p b{font-style:normal;font-weight:600;color:var(--gold-deep);}
+
+  /* ---------------- BODY : MAIN + SIDEBAR ---------------- */
+  .layout{padding:56px 0 20px;}
+  .layout .wrap{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:start;}
+  .module{margin-bottom:56px;}
+  .mod-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;}
+  .mod-head .mh-title{display:flex;align-items:baseline;gap:14px;}
+  .mod-head h2{font-size:26px;font-weight:600;color:var(--ink);}
+  .mod-head .mh-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+  .mod-head::after{}
+  .mod-rule{height:2px;background:var(--ink);width:100%;margin-bottom:26px;}
+
+  /* domains strip */
+  .domains5{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);}
+  .dom-cell{padding:22px 18px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .25s;}
+  .dom-cell:hover{background:var(--paper-2);}
+  .dom-cell .d-letter{font-family:var(--display);font-size:26px;font-weight:600;color:var(--gold);}
+  .dom-cell .d-term{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);margin:12px 0 8px;}
+  .dom-cell .d-desc{font-size:14px;color:var(--muted);line-height:1.45;}
+
+  /* lead post (image left, text right) */
+  .post-lead{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center;margin-bottom:12px;}
+  .post-lead .pl-media{height:280px;position:relative;overflow:hidden;background:var(--dark);border:1px solid var(--line);}
+  .post-lead h3{font-size:30px;font-weight:600;line-height:1.1;color:var(--ink);margin-top:12px;}
+  .post-lead h3:hover{color:var(--signal);}
+  .post-lead .pl-ex{margin-top:14px;color:var(--ink-soft);font-size:17px;line-height:1.55;}
+  .post-lead .pl-meta{margin-top:14px;display:flex;gap:12px;align-items:center;}
+  .post-lead .byline{font-style:italic;color:var(--muted);font-size:15px;}
+  .post-lead .pl-more{margin-top:20px;}
+
+  /* post grid (2 up) */
+  .post-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px;padding-top:40px;border-top:1px solid var(--line);}
+  .pcard{display:flex;flex-direction:column;}
+  .pcard .pc-media{height:200px;position:relative;overflow:hidden;background:var(--dark);border:1px solid var(--line);margin-bottom:16px;}
+  .pcard h3{font-size:23px;font-weight:600;line-height:1.14;color:var(--ink);}
+  .pcard h3:hover{color:var(--signal);}
+  .pcard .pc-cat{margin-bottom:10px;display:block;}
+  .pcard .pc-ex{margin-top:10px;color:var(--ink-soft);font-size:16px;line-height:1.5;}
+  .pcard .pc-meta{margin-top:14px;}
+
+  .media-tag{position:absolute;left:10px;bottom:9px;z-index:3;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+
+  /* video module */
+  .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .vcard .v-thumb{position:relative;height:150px;overflow:hidden;background:var(--dark);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
+  .vcard .v-play{position:relative;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(196,63,39,.95);display:flex;align-items:center;justify-content:center;}
+  .vcard .v-play svg{width:16px;height:16px;fill:#fff;margin-left:3px;}
+  .vcard h4{font-size:16px;font-weight:600;margin-top:12px;line-height:1.25;color:var(--ink);}
+  .vcard .v-meta{margin-top:7px;}
+
+  /* authors */
+  .authors-track{display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin;}
+  .authors-track::-webkit-scrollbar{height:4px;}
+  .authors-track::-webkit-scrollbar-thumb{background:var(--line-2);}
+  .acard{flex:none;width:186px;}
+  .acard .a-photo{aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--dark);border:1px solid var(--line);display:flex;align-items:flex-end;padding:14px;}
+  .acard .a-photo .a-initials{position:absolute;top:12px;left:14px;z-index:3;font-family:var(--display);font-size:40px;color:rgba(255,255,255,.16);}
+  .acard .a-photo .a-cat{position:relative;z-index:3;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+  .acard .a-name{font-family:var(--display);font-size:19px;font-weight:600;margin-top:12px;}
+  .acard .a-role{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:5px;}
+
+  /* ---------------- SIDEBAR ---------------- */
+  .sidebar{position:sticky;top:82px;display:flex;flex-direction:column;gap:34px;}
+  .widget{}
+  .widget .w-head{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:18px;}
+
+  .w-issue .adcover{aspect-ratio:3/4;margin-bottom:16px;}
+  .w-issue .wi-body h3{font-size:20px;font-weight:600;line-height:1.15;margin-bottom:6px;}
+  .w-issue .wi-body p{font-size:14.5px;color:var(--muted);line-height:1.5;margin-bottom:14px;}
+  .w-issue .wi-cta{display:flex;flex-direction:column;gap:9px;}
+  .w-issue .btn{width:100%;justify-content:center;}
+
+  .tablist .tl-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;}
+  .tl-tab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;padding:5px 8px;border-radius:2px;transition:color .2s,background .2s;}
+  .tl-tab.active{color:var(--ink);background:var(--paper-2);}
+  .tl-tab:hover{color:var(--ink);}
+  .tl-item{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start;}
+  .tl-item:last-child{border-bottom:none;}
+  .tl-thumb{width:60px;height:52px;flex:none;position:relative;overflow:hidden;background:var(--dark);border:1px solid var(--line);}
+  .tl-item h4{font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);}
+  .tl-item h4:hover{color:var(--signal);}
+  .tl-item .tl-meta{margin-top:6px;font-size:10px;}
+
+  .w-news{background:var(--dark);color:#fff;padding:26px 24px;}
+  .w-news .wn-eyebrow{color:var(--gold);display:block;margin-bottom:12px;}
+  .w-news h3{color:#fff;font-size:24px;font-weight:600;line-height:1.06;}
+  .w-news p{color:var(--dmuted);font-size:14.5px;margin-top:10px;line-height:1.5;}
+  .w-news .wn-form{margin-top:16px;display:flex;flex-direction:column;gap:9px;}
+  .w-news input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-family:var(--mono);font-size:12px;padding:12px 13px;letter-spacing:.03em;}
+  .w-news input::placeholder{color:var(--dmuted);}
+  .w-news input:focus{outline:1px solid var(--gold);}
+  .w-news .btn{width:100%;justify-content:center;}
+
+  .w-ojas{background:var(--paper-2);padding:26px 24px;text-align:center;}
+  .w-ojas .deva{font-family:var(--display);font-size:52px;color:var(--gold);font-weight:600;line-height:1;margin-bottom:6px;}
+  .w-ojas h3{font-size:20px;font-weight:600;margin-bottom:10px;}
+  .w-ojas p{font-size:14px;color:var(--ink-soft);line-height:1.5;margin-bottom:16px;}
+
+  .w-prev{display:flex;gap:16px;align-items:flex-start;}
+  .w-prev .adcover{width:88px;flex:none;aspect-ratio:3/4;}
+  .w-prev .wp-body h4{font-size:16px;font-weight:600;line-height:1.2;margin-bottom:6px;}
+  .w-prev .wp-body p{font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:12px;}
+
+  /* ---------------- COVER + MOTIF SYSTEM ---------------- */
+  .adcover{background:linear-gradient(158deg,#211d14,#0d0b07);border:1px solid rgba(0,0,0,.2);position:relative;overflow:hidden;display:flex;flex-direction:column;padding:15px 14px;color:#fff;}
+  .adcover .ac-motif{position:absolute;inset:0;z-index:0;opacity:.5;}
+  .adcover .ac-motif svg{width:100%;height:100%;}
+  .adcover::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,11,7,.1),rgba(13,11,7,.82));}
+  .adcover .ac-top{position:relative;z-index:2;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+  .adcover .ac-title{position:relative;z-index:2;margin-top:auto;}
+  .adcover .ac-title .k{font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--dmuted);margin-bottom:6px;}
+  .adcover .ac-title h4{font-family:var(--display);font-weight:600;line-height:1.05;color:#fff;font-size:16px;}
+  .adcover .ac-foot{position:relative;z-index:2;margin-top:10px;padding-top:8px;border-top:1px solid var(--dline);font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--dmuted);display:flex;justify-content:space-between;}
+  .motif-fill{position:absolute;inset:0;z-index:0;}
+  .motif-fill svg{width:100%;height:100%;opacity:.8;}
+
+  /* ---------------- FULL-WIDTH : LATEST ISSUE BANNER ---------------- */
+  .li-band{background:var(--dark);color:#fff;}
+  .li-head{padding:66px 0 30px;}
+  .li-head .eyebrow{color:var(--gold);display:block;margin-bottom:14px;}
+  .li-head h2{color:#fff;font-size:clamp(28px,3.6vw,44px);font-weight:600;max-width:22ch;}
+  .li-banner{position:relative;overflow:hidden;border-top:1px solid var(--dline);border-bottom:1px solid var(--dline);}
+  .li-wall{position:absolute;inset:0;z-index:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:16px;filter:blur(8px) brightness(.34) saturate(.7);transform:scale(1.08);}
+  .li-wall .wall-cover{aspect-ratio:3/4;background:linear-gradient(158deg,#241f16,#0d0b07);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.05);}
+  .li-wall .wall-cover svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5;}
+  .li-banner::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 80% at 50% 45%,rgba(13,11,7,.4),rgba(13,11,7,.92));}
+  .li-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:54px 20px 58px;}
+  .li-cover{width:236px;max-width:60vw;aspect-ratio:3/4;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);}
+  .li-cover .ac-title h4{font-size:20px;}
+  .li-date{font-family:var(--display);font-size:26px;font-weight:600;color:#fff;margin-top:32px;}
+  .li-avail{font-family:var(--mono);font-size:12px;color:var(--dmuted);letter-spacing:.03em;margin-top:12px;}
+  .li-avail b{color:var(--gold);font-weight:600;}
+  .li-banner .btn--signal{margin-top:24px;}
+  .li-foot{padding:40px 0 62px;}
+  .li-foot p{color:var(--dmuted);max-width:62ch;margin:0 auto;text-align:center;font-size:17px;line-height:1.6;}
+
+  /* ---------------- SUBSCRIBE + PLANS ---------------- */
+  .subcta{background:var(--paper-2);text-align:center;padding:74px 0;}
+  .subcta .eyebrow{display:block;margin-bottom:18px;}
+  .subcta h2{font-size:clamp(28px,4vw,46px);font-weight:600;line-height:1.05;margin-bottom:20px;max-width:20ch;margin-left:auto;margin-right:auto;}
+  .subcta p{color:var(--ink-soft);font-size:18px;max-width:54ch;margin:0 auto 30px;}
+
+  .plans{padding:74px 0;}
+  .plans-head{text-align:center;margin-bottom:44px;}
+  .plans-head .eyebrow{display:block;margin-bottom:14px;}
+  .plans-head h2{font-size:clamp(26px,3.4vw,40px);font-weight:600;}
+  .plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .plan{border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;overflow:hidden;position:relative;transition:transform .3s,box-shadow .3s,border-color .3s;}
+  .plan:hover{transform:translateY(-4px);box-shadow:0 26px 46px -30px rgba(23,20,14,.4);border-color:var(--line-2);}
+  .plan.feature{background:var(--dark);color:#fff;border-color:var(--dark);}
+  .plan-cover{height:132px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(158deg,#211d14,#0d0b07);overflow:hidden;}
+  .plan-cover .pc-glow{position:absolute;inset:0;z-index:0;opacity:.4;}
+  .plan-cover .pc-glow svg{width:100%;height:100%;}
+  .plan-cover .pc-badge{position:relative;z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(176,134,43,.5);padding:8px 13px;background:rgba(13,11,7,.4);}
+  .plan-inner{padding:24px 24px 28px;display:flex;flex-direction:column;flex:1;}
+  .plan .p-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:16px;}
+  .plan.feature .p-tag{color:var(--gold);}
+  .plan .p-price{font-family:var(--display);font-size:34px;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
+  .plan.feature .p-price{color:#fff;}
+  .plan .p-price small{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.03em;margin-left:6px;}
+  .plan.feature .p-price small{color:var(--dmuted);}
+  .plan h3{font-size:19px;font-weight:600;margin:15px 0 5px;line-height:1.2;color:var(--ink);}
+  .plan.feature h3{color:#fff;}
+  .plan .p-sub{font-size:14px;color:var(--muted);font-style:italic;line-height:1.45;min-height:42px;}
+  .plan.feature .p-sub{color:var(--dmuted);}
+  .plan ul{list-style:none;margin:18px 0 24px;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:9px;}
+  .plan.feature ul{border-top-color:var(--dline);}
+  .plan li{font-size:14px;color:var(--ink-soft);display:flex;gap:9px;align-items:flex-start;line-height:1.4;}
+  .plan.feature li{color:var(--dmuted);}
+  .plan li::before{content:"—";color:var(--gold);flex:none;}
+  .plan .p-btn{margin-top:auto;}
+  .plan .p-btn .btn{width:100%;justify-content:center;}
+  .plan.soon{opacity:.9;}
+  .plan .ribbon{position:absolute;top:0;right:0;z-index:4;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--gold);color:#1a1405;padding:5px 10px;}
+  .plan.soon .ribbon{background:var(--muted);color:#fff;}
+
+  /* ---------------- FOOTER ---------------- */
+  footer.site{background:var(--dark);color:var(--dmuted);padding:64px 0 38px;}
+  .foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--dline);}
+  .foot-brand .fb-logo{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:.14em;color:#fff;padding-left:.14em;margin-bottom:16px;}
+  .foot-tagline{font-family:var(--display);font-size:22px;font-style:italic;color:#fff;max-width:22ch;line-height:1.28;}
+  .foot-col h5{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 16px;font-weight:600;}
+  .foot-col a{display:block;font-size:15px;color:var(--dmuted);padding:6px 0;transition:color .2s;}
+  .foot-col a:hover{color:#fff;}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;gap:20px;flex-wrap:wrap;}
+  .foot-bottom .fbz{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dmuted);}
+  .foot-bottom .fb-social{display:flex;gap:15px;}
+  .foot-bottom .fb-social a{color:var(--dmuted);transition:color .2s;}
+  .foot-bottom .fb-social a:hover{color:var(--gold);}
+  .foot-bottom .fb-social svg{width:16px;height:16px;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ---------------- MOBILE MENU ---------------- */
+  .mobile-menu{position:fixed;inset:0;z-index:120;background:var(--paper);transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;padding:24px 26px;overflow-y:auto;}
+  .mobile-menu.open{transform:none;}
+  .mm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;}
+  .mm-top .mm-logo{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:.14em;padding-left:.14em;}
+  .mm-links a{display:block;font-family:var(--display);font-size:26px;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--line);}
+  .mm-links a .mm-sub{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+  .mm-foot{margin-top:26px;display:flex;flex-direction:column;gap:10px;}
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media(max-width:1040px){
+    .layout .wrap{grid-template-columns:1fr;gap:20px;}
+    .sidebar{position:static;flex-direction:row;flex-wrap:wrap;margin-top:20px;}
+    .sidebar .widget{flex:1 1 300px;}
+  }
+  @media(max-width:900px){
+    .feat-grid{grid-template-columns:1fr;gap:34px;}
+    .feat-media{height:340px;}
+    .post-lead{grid-template-columns:1fr;gap:18px;}
+    .post-grid{grid-template-columns:1fr;}
+    .videos{grid-template-columns:1fr;}
+    .plans-grid{grid-template-columns:1fr 1fr;}
+    .foot-top{grid-template-columns:1fr 1fr;}
+    .domains5{grid-template-columns:1fr 1fr;}
+    .mainnav .wrap{gap:20px;overflow-x:auto;justify-content:flex-start;}
+  }
+  @media(max-width:720px){
+    .mainnav{display:none;}
+    .sticky-bar .sb-nav{display:none;}
+    .burger{display:flex;}
+    .nav-tools{position:static;transform:none;}
+    .mainnav-mobile{display:flex;}
+    .topbar .tb-links{display:none;}
+    .plans-grid{grid-template-columns:1fr;}
+    .foot-top{grid-template-columns:1fr;}
+    .domains5{grid-template-columns:1fr;}
+    .masthead{padding:26px 0 18px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+    .btn:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- sticky condensed bar -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="wrap">
+    <a class="sb-logo" href="#">ADITI</a>
+    <nav class="sb-nav">
+      <a href="#">Armament</a><a href="#">Doctrine</a><a href="#">Initiative</a><a href="#">Terrain</a><a href="#">Integration</a><a href="#ojas">OJAS</a>
+    </nav>
+    <div class="sb-right">
+      <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a href="#plans" class="btn btn--signal">Subscribe</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="tb-date" id="tbDate">Thursday · Strategy &amp; Defence</div>
+      <div class="tb-right">
+        <div class="tb-links">
+          <a href="#">Store</a><a href="#">Contact</a><a href="#">Log in</a>
+        </div>
+        <div class="tb-social">
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.3 8.3L23.2 22h-6.6l-5.2-6.8L5.4 22H2.3l7.8-8.9L1 2h6.8l4.7 6.2L18.9 2Zm-1.2 18h1.8L7.1 3.9H5.2L17.7 20Z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.5 8.65 21 11 21 14.1V21h-4v-6.1c0-1.46-.03-3.33-2.03-3.33-2.03 0-2.34 1.58-2.34 3.22V21H9V9Z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12Zm-13 3V9l5.2 3-5.2 3Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <div class="mh-flank">
+      <span class="mh-rule"></span>
+      <a class="logo" href="#">ADITI</a>
+      <span class="mh-rule"></span>
+    </div>
+    <div class="tagline">Strategy &amp; Defence</div>
+  </div>
+
+  <nav class="mainnav" aria-label="Primary">
+    <div class="wrap">
+      <a class="dom" href="#">Armament</a>
+      <a class="dom" href="#">Doctrine</a>
+      <a class="dom" href="#">Initiative</a>
+      <a class="dom" href="#">Terrain</a>
+      <a class="dom" href="#">Integration</a>
+      <a href="#ojas">OJAS</a>
+      <a href="#latest">Magazine</a>
+      <a href="#">About</a>
+    </div>
+    <div class="nav-tools">
+      <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ FEATURED MODULE ============ -->
+<section class="featured">
+  <div class="wrap">
+    <div class="feat-grid">
+      <article class="feat-lead reveal">
+        <div class="feat-media">
+          <div class="media-fallback"></div>
+          <canvas id="terrain" aria-hidden="true"></canvas>
+          <span class="fm-cat">Armament</span>
+        </div>
+        <div class="fl-body">
+          <h1>China's Western Theatre Command and the PLA's Evolving Posture</h1>
+          <p class="fl-ex">The Western Theatre Command has quietly become the PLA's most consequential formation for India. Jaidev Jamwal traces how its restructuring and priorities are reshaping the calculus along the disputed frontier — and what planners in New Delhi are watching next.</p>
+          <div class="fl-meta">
+            <span class="byline">Jaidev Jamwal</span><span class="meta">· 26 June 2026</span>
+            <a href="#" class="link" style="margin-left:auto;">Read the argument <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="feat-side reveal">
+        <div class="fs-head">Also in this issue</div>
+        <article class="fs-item">
+          <div class="fs-thumb"><div class="motif-fill" data-motif="hex"></div></div>
+          <div class="fs-body">
+            <span class="cat">Initiative</span>
+            <h3>Biotechnology — One Bet, Several Wins</h3>
+            <div class="fs-meta meta">Kushal Johri · 26 Jun</div>
+          </div>
+        </article>
+        <article class="fs-item">
+          <div class="fs-thumb"><div class="motif-fill" data-motif="blueprint"></div></div>
+          <div class="fs-body">
+            <span class="cat">Integration</span>
+            <h3>A Builder's Psyche in the Pursuit of Atmanirbharta</h3>
+            <div class="fs-meta meta">Dr. Indranil Roy · 26 Jun</div>
+          </div>
+        </article>
+        <article class="fs-item">
+          <div class="fs-thumb"><div class="motif-fill" data-motif="rings"></div></div>
+          <div class="fs-body">
+            <span class="cat">Doctrine</span>
+            <h3>Reading the Signals in India's Latest Force Posture</h3>
+            <div class="fs-meta meta">The ADITI Desk · 26 Jun</div>
+          </div>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- brand statement -->
+<div class="brandband">
+  <div class="wrap">
+    <p>Most coverage tells readers what happened; ADITI tells <b>why it happened, what it means, and what follows.</b></p>
+  </div>
+</div>
+
+<!-- ============ BODY : MAIN + SIDEBAR ============ -->
+<div class="layout">
+  <div class="wrap">
+
+    <!-- MAIN COLUMN -->
+    <main>
+
+      <!-- five domains -->
+      <section class="module reveal">
+        <div class="mod-head">
+          <div class="mh-title"><span class="mh-kicker">A · D · I · T · I</span><h2>The five domains</h2></div>
+          <a href="#" class="link">All domains <span class="arrow">→</span></a>
+        </div>
+        <div class="domains5">
+          <div class="dom-cell"><div class="d-letter">A</div><div class="d-term">Armament</div><div class="d-desc">The means of war.</div></div>
+          <div class="dom-cell"><div class="d-letter">D</div><div class="d-term">Doctrine</div><div class="d-desc">The ideas of war.</div></div>
+          <div class="dom-cell"><div class="d-letter">I</div><div class="d-term">Initiative</div><div class="d-desc">Agency under uncertainty.</div></div>
+          <div class="dom-cell"><div class="d-letter">T</div><div class="d-term">Terrain</div><div class="d-desc">The environment of contest.</div></div>
+          <div class="dom-cell"><div class="d-letter">I</div><div class="d-term">Integration</div><div class="d-desc">Strategy to execution.</div></div>
+        </div>
+      </section>
+
+      <!-- from the issue -->
+      <section class="module reveal">
+        <div class="mod-head">
+          <div class="mh-title"><span class="mh-kicker">Free to read</span><h2>From the issue</h2></div>
+          <a href="#" class="link">View all <span class="arrow">→</span></a>
+        </div>
+        <div class="mod-rule"></div>
+
+        <article class="post-lead">
+          <a href="#" class="pl-media"><div class="motif-fill" data-motif="contour"></div><span class="media-tag">Frontier · Terrain</span></a>
+          <div class="pl-text">
+            <span class="cat">Armament</span>
+            <h3>China's Western Theatre Command and the PLA's Evolving Posture</h3>
+            <p class="pl-ex">The Western Theatre Command has quietly become the PLA's most consequential formation for India — its restructuring is reshaping the calculus along the disputed frontier.</p>
+            <div class="pl-meta"><span class="byline">Jaidev Jamwal</span><span class="meta">· 26 June 2026</span></div>
+            <div class="pl-more"><a href="#" class="link">Read the argument <span class="arrow">→</span></a></div>
+          </div>
+        </article>
+
+        <div class="post-grid">
+          <article class="pcard">
+            <a href="#" class="pc-media"><div class="motif-fill" data-motif="hex"></div><span class="media-tag">Biotech</span></a>
+            <span class="cat pc-cat">Initiative</span>
+            <h3>Biotechnology — One Bet, Several Wins</h3>
+            <p class="pc-ex">India has been slow to treat biotech as either economic strategy or national security. Kushal Johri argues one well-placed bet could pay off across health, agriculture, and defence.</p>
+            <div class="pc-meta meta">Kushal Johri · 26 June 2026</div>
+          </article>
+          <article class="pcard">
+            <a href="#" class="pc-media"><div class="motif-fill" data-motif="blueprint"></div><span class="media-tag">Atmanirbharta</span></a>
+            <span class="cat pc-cat">Integration</span>
+            <h3>The Builder's Psyche in the Pursuit of Atmanirbharta</h3>
+            <p class="pc-ex">Self-reliance is a stated goal; a builder's psyche to match it is not. Dr. Indranil Roy examines why Atmanirbharta keeps colliding with a procurement mindset.</p>
+            <div class="pc-meta meta">Dr. Indranil Roy · 26 June 2026</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- video -->
+      <section class="module reveal">
+        <div class="mod-head">
+          <div class="mh-title"><span class="mh-kicker">On video</span><h2>ADITI on YouTube</h2></div>
+          <a href="#" class="link">View channel <span class="arrow">→</span></a>
+        </div>
+        <div class="mod-rule"></div>
+        <div class="videos">
+          <article class="vcard">
+            <div class="v-thumb"><div class="motif-fill" data-motif="contour"></div><span class="v-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+            <h4>Reading the Western Theatre Command</h4>
+            <div class="v-meta meta">Explainer · 14 min</div>
+          </article>
+          <article class="vcard">
+            <div class="v-thumb"><div class="motif-fill" data-motif="hex"></div><span class="v-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+            <h4>Why biotech is a security question</h4>
+            <div class="v-meta meta">Interview · 22 min</div>
+          </article>
+          <article class="vcard">
+            <div class="v-thumb"><div class="motif-fill" data-motif="blueprint"></div><span class="v-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+            <h4>The builder's psyche, explained</h4>
+            <div class="v-meta meta">Conversation · 31 min</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- authors -->
+      <section class="module reveal">
+        <div class="mod-head">
+          <div class="mh-title"><span class="mh-kicker">Contributors</span><h2>Meet the people we're proudest to publish</h2></div>
+        </div>
+        <div class="mod-rule"></div>
+        <p style="color:var(--ink-soft);max-width:60ch;margin-bottom:26px;font-size:17px;">Our writers work backwards from the event to the decision, and forward from the decision to its consequences. That is the only kind of reading worth doing in a contested environment.</p>
+        <div class="authors-track">
+          <div class="acard"><div class="a-photo"><div class="motif-fill" data-motif="contour"></div><span class="a-initials">JJ</span><span class="a-cat">Armament</span></div><div class="a-name">Jaidev Jamwal</div><div class="a-role">Frontier &amp; posture</div></div>
+          <div class="acard"><div class="a-photo"><div class="motif-fill" data-motif="hex"></div><span class="a-initials">KJ</span><span class="a-cat">Initiative</span></div><div class="a-name">Kushal Johri</div><div class="a-role">Economy &amp; security</div></div>
+          <div class="acard"><div class="a-photo"><div class="motif-fill" data-motif="blueprint"></div><span class="a-initials">IR</span><span class="a-cat">Integration</span></div><div class="a-name">Dr. Indranil Roy</div><div class="a-role">Defence production</div></div>
+          <div class="acard"><div class="a-photo"><div class="motif-fill" data-motif="rings"></div><span class="a-initials">A</span><span class="a-cat">Editorial</span></div><div class="a-name">The ADITI Desk</div><div class="a-role">Analysis &amp; briefings</div></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="widget w-issue reveal">
+        <div class="w-head">New issue</div>
+        <div class="adcover">
+          <div class="ac-motif" data-motif="contour"></div>
+          <div class="ac-top"><span>ADITI</span><span>Vol.1 · Iss.2</span></div>
+          <div class="ac-title"><div class="k">Strategy &amp; Defence</div><h4 style="font-size:22px;">The Western Theatre Command Realigns</h4></div>
+          <div class="ac-foot"><span>26 June 2026</span><span>₹350</span></div>
+        </div>
+        <div class="wi-body">
+          <h3>Vol. 1, Issue 2 — out now</h3>
+          <p>Shifting force postures, the economics of self-reliant defence, and what the doctrine signals mean for the decade.</p>
+          <div class="wi-cta">
+            <a href="#" class="btn btn--signal">Buy this issue — ₹350</a>
+            <a href="#latest" class="btn btn--outline">Read preview</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget tablist reveal">
+        <div class="w-head">In this issue</div>
+        <div class="tl-tabs" role="tablist">
+          <button class="tl-tab active" data-filter="all">All</button>
+          <button class="tl-tab" data-filter="armament">Armament</button>
+          <button class="tl-tab" data-filter="initiative">Initiative</button>
+          <button class="tl-tab" data-filter="integration">Integration</button>
+        </div>
+        <div class="tl-list">
+          <article class="tl-item" data-dom="armament">
+            <div class="tl-thumb"><div class="motif-fill" data-motif="contour"></div></div>
+            <div><h4>China's Western Theatre Command and the PLA's Posture</h4><div class="tl-meta meta">Armament · Jaidev Jamwal</div></div>
+          </article>
+          <article class="tl-item" data-dom="initiative">
+            <div class="tl-thumb"><div class="motif-fill" data-motif="hex"></div></div>
+            <div><h4>Biotechnology — One Bet, Several Wins</h4><div class="tl-meta meta">Initiative · Kushal Johri</div></div>
+          </article>
+          <article class="tl-item" data-dom="integration">
+            <div class="tl-thumb"><div class="motif-fill" data-motif="blueprint"></div></div>
+            <div><h4>A Builder's Psyche in the Pursuit of Atmanirbharta</h4><div class="tl-meta meta">Integration · Dr. Indranil Roy</div></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="widget w-news reveal">
+        <span class="eyebrow wn-eyebrow">Newsletter</span>
+        <h3>Stay ahead of the issue.</h3>
+        <p>Read what shapes the decisions, before it's a headline. If it's in your inbox, it'll still matter next month.</p>
+        <div class="wn-form">
+          <input type="email" placeholder="your@email.com" aria-label="Email address" />
+          <button class="btn btn--signal">Subscribe now</button>
+        </div>
+      </div>
+
+      <div class="widget w-ojas reveal" id="ojas">
+        <div class="deva">ओजस्</div>
+        <h3>OJAS — the annual forum</h3>
+        <p>Once a year, ADITI's editorial community meets in person for strategic discourse across six domains — measured and civilisational, not another conference stop.</p>
+        <a href="#" class="link">About OJAS <span class="arrow">→</span></a>
+      </div>
+
+      <div class="widget w-prev reveal">
+        <div class="adcover">
+          <div class="ac-motif" data-motif="rings"></div>
+          <div class="ac-top"><span>ADITI</span></div>
+          <div class="ac-title"><h4 style="font-size:12px;">Vol.1 · Iss.1</h4></div>
+        </div>
+        <div class="wp-body">
+          <h4>Previous edition</h4>
+          <p>The remaining articles and full magazine preview from Issue 1.</p>
+          <a href="#" class="link">Buy — ₹350 <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- ============ LATEST ISSUE BANNER ============ -->
+<section class="li-band" id="latest">
+  <div class="wrap li-head reveal">
+    <span class="eyebrow">Latest issue</span>
+    <h2>An all-new posture, read the way it should be.</h2>
+  </div>
+  <div class="li-banner">
+    <div class="li-wall" aria-hidden="true"></div>
+    <div class="li-center reveal">
+      <div class="adcover li-cover">
+        <div class="ac-motif" data-motif="contour"></div>
+        <div class="ac-top"><span>ADITI</span><span>Issue 2</span></div>
+        <div class="ac-title"><div class="k">Strategy &amp; Defence · Vol. 1</div><h4>The Western Theatre Command Realigns</h4></div>
+        <div class="ac-foot"><span>26 June 2026</span><span>₹350</span></div>
+      </div>
+      <div class="li-date">26 June 2026 (Issue 2)</div>
+      <div class="li-avail">Article will be available to read online after <b>25 June 2026</b>.</div>
+      <a href="#plans" class="btn btn--signal">Subscribe now</a>
+    </div>
+  </div>
+  <div class="li-foot">
+    <div class="wrap"><p>Issue 2 examines shifting force postures across India's frontiers, the economics of self-reliant defence production, and what recent doctrine signals mean for the decade ahead.</p></div>
+  </div>
+</section>
+
+<!-- ============ SUBSCRIBE CTA ============ -->
+<section class="subcta">
+  <div class="wrap reveal">
+    <span class="eyebrow">Membership</span>
+    <h2>Read the analysis before everyone else does.</h2>
+    <p>Subscriptions start at ₹699 and include full digital access to every issue, newsletter, and article archive. Print begins with Issue 2.</p>
+    <a href="#plans" class="btn btn--ink">See subscription plans <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="plans" id="plans">
+  <div class="wrap">
+    <div class="plans-head reveal">
+      <span class="eyebrow">Plans</span>
+      <h2>Choose how you read ADITI.</h2>
+    </div>
+    <div class="plans-grid">
+      <div class="plan reveal">
+        <div class="plan-cover"><div class="pc-glow" data-motif="rings"></div><div class="pc-badge">Digital</div></div>
+        <div class="plan-inner">
+          <div class="p-tag">Digital Starter</div>
+          <div class="p-price">₹699 <small>one-time</small></div>
+          <h3>Start here.</h3>
+          <div class="p-sub">The full picture, at the price of a good meal.</div>
+          <ul><li>Blog articles</li><li>Email newsletters</li><li>Full PDF magazine archive</li><li>1 user · 3 devices</li></ul>
+          <div class="p-btn"><a href="#" class="btn btn--outline">Choose starter</a></div>
+        </div>
+      </div>
+
+      <div class="plan feature reveal">
+        <span class="ribbon">Most complete</span>
+        <div class="plan-cover"><div class="pc-glow" data-motif="hex"></div><div class="pc-badge">Digital</div></div>
+        <div class="plan-inner">
+          <div class="p-tag">Digital Only</div>
+          <div class="p-price">₹2,599 <small>/ year</small></div>
+          <h3>Unlimited access. Every issue.</h3>
+          <div class="p-sub">The complete digital subscriber experience.</div>
+          <ul><li>Full digital access</li><li>Every issue &amp; the archive</li><li>Exclusive newsletters</li></ul>
+          <div class="p-btn"><a href="#" class="btn btn--signal">Go digital</a></div>
+        </div>
+      </div>
+
+      <div class="plan reveal">
+        <div class="plan-cover"><div class="pc-glow" data-motif="contour"></div><div class="pc-badge">Print + Digital</div></div>
+        <div class="plan-inner">
+          <div class="p-tag">Print + Digital</div>
+          <div class="p-price">₹3,599 <small>/ year</small></div>
+          <h3>Some things are meant to be read on paper.</h3>
+          <div class="p-sub">A premium experience for readers who believe serious analysis deserves a physical form.</div>
+          <ul><li>6 print issues / year</li><li>Full digital archive</li><li>Exclusive newsletters</li></ul>
+          <div class="p-btn"><a href="#" class="btn btn--ink">Go print + digital</a></div>
+        </div>
+      </div>
+
+      <div class="plan soon reveal">
+        <span class="ribbon">Coming soon</span>
+        <div class="plan-cover"><div class="pc-glow" data-motif="blueprint"></div><div class="pc-badge">Print</div></div>
+        <div class="plan-inner">
+          <div class="p-tag">Print Only</div>
+          <div class="p-price">₹2,199 <small>/ year</small></div>
+          <h3>Print editions launching with Issue 2.</h3>
+          <div class="p-sub">Register your interest.</div>
+          <ul><li>6 print copies / year</li><li>Free home delivery</li></ul>
+          <div class="p-btn"><a href="#" class="btn btn--outline">Register interest</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="fb-logo">ADITI</div>
+        <div class="foot-tagline">Clarity in a world of constant complexity.</div>
+      </div>
+      <div class="foot-col">
+        <h5>Domains</h5>
+        <a href="#">Armament</a><a href="#">Doctrine</a><a href="#">Initiative</a><a href="#">Terrain</a><a href="#">Integration</a>
+      </div>
+      <div class="foot-col">
+        <h5>Read</h5>
+        <a href="#latest">Latest issue</a><a href="#">Articles</a><a href="#">Previous editions</a><a href="#ojas">OJAS</a>
+      </div>
+      <div class="foot-col">
+        <h5>ADITI</h5>
+        <a href="#">About</a><a href="#">Store</a><a href="#">Contact</a><a href="#plans">Subscribe</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="fbz">© 2026 ADITI · Strategy &amp; Defence</span>
+      <div class="fb-social">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.3 8.3L23.2 22h-6.6l-5.2-6.8L5.4 22H2.3l7.8-8.9L1 2h6.8l4.7 6.2L18.9 2Zm-1.2 18h1.8L7.1 3.9H5.2L17.7 20Z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.5 8.65 21 11 21 14.1V21h-4v-6.1c0-1.46-.03-3.33-2.03-3.33-2.03 0-2.34 1.58-2.34 3.22V21H9V9Z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12Zm-13 3V9l5.2 3-5.2 3Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-top">
+    <span class="mm-logo">ADITI</span>
+    <button class="icon-btn" id="mmClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="mm-links">
+    <a href="#" data-close>Armament<span class="mm-sub">Means of war</span></a>
+    <a href="#" data-close>Doctrine<span class="mm-sub">Ideas of war</span></a>
+    <a href="#" data-close>Initiative<span class="mm-sub">Agency &amp; tempo</span></a>
+    <a href="#" data-close>Terrain<span class="mm-sub">Contested ground</span></a>
+    <a href="#" data-close>Integration<span class="mm-sub">Strategy to execution</span></a>
+    <a href="#ojas" data-close>OJAS</a>
+    <a href="#latest" data-close>Magazine</a>
+    <a href="#" data-close>About</a>
+  </nav>
+  <div class="mm-foot">
+    <a href="#plans" class="btn btn--signal" data-close>Subscribe</a>
+    <a href="#" class="btn btn--outline" data-close>Log in</a>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* date */
+  try{
+    var d=new Date();
+    var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    document.getElementById('tbDate').textContent = days[d.getDay()]+', '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear()+' · Strategy & Defence';
+  }catch(e){}
+
+  /* motif art */
+  var G='#B0862B';
+  var MOTIFS={
+    contour:'<svg width="100%" height="100%" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="'+G+'" stroke-width="1.1" opacity="0.7"><path d="M-5 26 Q30 8 62 26 T125 22"/><path d="M-5 42 Q30 24 62 42 T125 38"/><path d="M-5 60 Q34 40 66 58 T125 56"/><path d="M-5 80 Q30 60 62 78 T125 76"/><path d="M-5 100 Q34 80 66 98 T125 96"/></g></svg>',
+    hex:'<svg width="100%" height="100%" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><polygon id="hx" points="16,1 31,9 31,25 16,33 1,25 1,9" fill="none" stroke="'+G+'" stroke-width="1.1" opacity="0.62"/></defs><use href="#hx" x="4" y="0"/><use href="#hx" x="34" y="0"/><use href="#hx" x="64" y="0"/><use href="#hx" x="94" y="0"/><use href="#hx" x="19" y="24"/><use href="#hx" x="49" y="24"/><use href="#hx" x="79" y="24"/><use href="#hx" x="4" y="48"/><use href="#hx" x="34" y="48"/><use href="#hx" x="64" y="48"/><use href="#hx" x="94" y="48"/><use href="#hx" x="19" y="72"/><use href="#hx" x="49" y="72"/><use href="#hx" x="79" y="72"/><use href="#hx" x="4" y="96"/><use href="#hx" x="34" y="96"/><use href="#hx" x="64" y="96"/><use href="#hx" x="94" y="96"/></svg>',
+    blueprint:'<svg width="100%" height="100%" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="'+G+'"><g stroke-width="0.5" opacity="0.3"><path d="M15 0V120M30 0V120M45 0V120M60 0V120M75 0V120M90 0V120M105 0V120M0 15H120M0 30H120M0 45H120M0 60H120M0 75H120M0 90H120M0 105H120"/></g><g stroke-width="1.2" opacity="0.72"><circle cx="60" cy="60" r="30"/><circle cx="60" cy="60" r="17"/><path d="M60 22V98M22 60H98"/></g></g></svg>',
+    rings:'<svg width="100%" height="100%" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="'+G+'" stroke-width="1.1" opacity="0.62"><circle cx="60" cy="60" r="12"/><circle cx="60" cy="60" r="26"/><circle cx="60" cy="60" r="40"/><circle cx="60" cy="60" r="54"/></g></svg>'
+  };
+  var mk=['contour','hex','blueprint','rings'];
+
+  var wall=document.querySelector('.li-wall');
+  if(wall){ for(var i=0;i<14;i++){var c=document.createElement('div');c.className='wall-cover';c.setAttribute('data-motif',mk[i%mk.length]);wall.appendChild(c);} }
+
+  document.querySelectorAll('[data-motif]').forEach(function(el){
+    el.insertAdjacentHTML('afterbegin', MOTIFS[el.getAttribute('data-motif')]||MOTIFS.contour);
+  });
+
+  /* mobile menu */
+  var menu=document.getElementById('mobileMenu');
+  document.getElementById('burger').addEventListener('click',function(){menu.classList.add('open');});
+  document.getElementById('mmClose').addEventListener('click',function(){menu.classList.remove('open');});
+  menu.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');});});
+
+  /* sticky bar */
+  var sticky=document.getElementById('stickyBar');
+  var mast=document.querySelector('.masthead');
+  function onScroll(){
+    var trigger = mast ? mast.offsetTop + mast.offsetHeight + 40 : 220;
+    if(window.scrollY > trigger){ sticky.classList.add('show'); } else { sticky.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* sidebar tab filter */
+  var tabs=document.querySelectorAll('.tl-tab');
+  var items=document.querySelectorAll('.tl-item');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('active');});
+      t.classList.add('active');
+      var f=t.getAttribute('data-filter');
+      items.forEach(function(it){ it.style.display=(f==='all'||it.getAttribute('data-dom')===f)?'flex':'none'; });
+    });
+  });
+
+  /* reveal */
+  var rev=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver' in window)){ rev.forEach(function(r){r.classList.add('in');}); }
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    rev.forEach(function(r){io.observe(r);});
+  }
+
+  /* 3D terrain in featured media */
+  var canvas=document.getElementById('terrain');
+  function initTerrain(){
+    if(typeof THREE==='undefined'||!canvas) return false;
+    try{
+      var host=canvas.parentElement;
+      var W=host.clientWidth,H=host.clientHeight;
+      var mobile=W<640;
+      var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!mobile,alpha:true});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.5:2));
+      renderer.setSize(W,H,false);
+      var scene=new THREE.Scene();
+      var ink=new THREE.Color(0x0f0d09);
+      scene.fog=new THREE.Fog(ink,14,46);
+      var camera=new THREE.PerspectiveCamera(52,W/H,0.1,100);
+      camera.position.set(0,6.2,15); camera.lookAt(0,-1.6,-8);
+      var segs=mobile?60:110;
+      var geo=new THREE.PlaneGeometry(70,58,segs,segs); geo.rotateX(-Math.PI/2);
+      var pos=geo.attributes.position, n=pos.count, base=new Float32Array(n*2);
+      for(var i=0;i<n;i++){base[i*2]=pos.getX(i);base[i*2+1]=pos.getZ(i);}
+      function hAt(x,z,t){return Math.sin(x*0.28+t)*0.9+Math.sin(z*0.42+t*0.7)*0.7+Math.sin((x+z)*0.16-t*0.5)*1.15+Math.cos(x*0.12-z*0.2)*0.9;}
+      var mat=new THREE.MeshBasicMaterial({color:0xB0862B,wireframe:true,transparent:true,opacity:0.26});
+      scene.add(new THREE.Mesh(geo,mat));
+      var mat2=new THREE.MeshBasicMaterial({color:0x4a4433,wireframe:true,transparent:true,opacity:0.14});
+      var m2=new THREE.Mesh(geo,mat2); m2.position.y=-0.15; scene.add(m2);
+      var mx=0,tx=0;
+      if(!reduce){host.addEventListener('pointermove',function(e){var r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-0.5)*2;});}
+      function disp(t){for(var i=0;i<n;i++){pos.setY(i,hAt(base[i*2],base[i*2+1],t));}pos.needsUpdate=true;}
+      var start=performance.now(),raf;
+      function loop(now){var t=(now-start)/1000;disp(t*0.35);mx+=(tx-mx)*0.04;camera.position.x=mx*2.0;camera.lookAt(0,-1.6,-8);renderer.render(scene,camera);raf=requestAnimationFrame(loop);}
+      if(reduce){disp(0.6);renderer.render(scene,camera);}else{raf=requestAnimationFrame(loop);}
+      window.addEventListener('resize',function(){W=host.clientWidth;H=host.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();});
+      if('IntersectionObserver' in window && !reduce){
+        var vis=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){if(!raf)raf=requestAnimationFrame(loop);}else if(raf){cancelAnimationFrame(raf);raf=null;}});},{threshold:0});
+        vis.observe(host);
+      }
+      return true;
+    }catch(err){return false;}
+  }
+  window.addEventListener('load',function(){ if(!initTerrain()&&canvas){canvas.style.display='none';} });
+})();
+</script>
+</body>
+</html>
